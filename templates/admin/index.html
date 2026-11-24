@@ -1,5 +1,5 @@
 {% extends 'admin/base_site.html' %}
-{% load i18n %}
+{% load i18n static %} <!-- ✅ Adicionado o 'static' aqui -->
 
 {% block content %}
   <div class="flex flex-col gap-6">
@@ -52,8 +52,7 @@
       </div>
     </div>
 
-    <!-- H1 Estilizado com CSS Inline (Garantido para funcionar) -->
-    <main class="flex justify-center items-center py-16 mt-8 border-t border-gray-200 dark:border-gray-700">
+    <main class="flex flex-col justify-center items-center py-16 mt-8 border-t border-gray-200 dark:border-gray-700">
       <h1 style="
         font-size: 3.5rem;
         font-weight: 800;
@@ -68,6 +67,10 @@
       " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
         Painel Admin do SIGEP
       </h1>
+
+      <!-- ✅ Adicionando a logo logo abaixo do H1 -->
+      <img src="{% static 'Logo.png' %}" alt="Logo SIGEP" class="mt-10 w-40 h-40 md:w-80 drop-shadow-2xl hover:scale-105 transition-transform duration-300">
+
     </main>
 
   </div>
