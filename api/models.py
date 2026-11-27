@@ -181,3 +181,7 @@ class PerfilUsuario(models.Model):
 
     def __str__(self):
         return f"{self.usuario.username} - {self.role}"
+
+    class Meta:
+        verbose_name = "Usuário"
+        verbose_name_plural = "Usuários"

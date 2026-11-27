@@ -2,11 +2,21 @@ from rest_framework import viewsets, permissions
 from .models import CanalComunicacao
 from .serializers import CanalComunicacaoSerializer
 
+
 class IsAdminOrReadOnly(permissions.BasePermission):
     def has_permission(self, request, view):
         if request.method in permissions.SAFE_METHODS:
             return True
-        return bool(request.user and request.user.is_staff)
+
+        if not request.user or not request.user.is_authenticated:
+            return False
+
+        if request.user.is_staff or request.user.is_superuser:
+            return True
+
+        perfil = getattr(request.user, 'perfil', None)
+        return bool(perfil and perfil.role == 'ADMIN')
+
 
 class CanalComunicacaoViewSet(viewsets.ModelViewSet):
     queryset = CanalComunicacao.objects.all().order_by('-date', '-time')
