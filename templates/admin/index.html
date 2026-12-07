@@ -1,77 +1,99 @@
-{% extends 'admin/base_site.html' %}
-{% load i18n static %} <!-- ✅ Adicionado o 'static' aqui -->
+{% extends 'admin/base_site.html' %} {% load i18n static %}
+<!-- ✅ Adicionado o 'static' aqui -->
 
 {% block content %}
-  <div class="flex flex-col gap-6">
+<div class="flex flex-col gap-6">
+  <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">
+    {% trans "Painel de Controle - SIGEP" %}
+  </h1>
 
-    <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">
-      {% trans "Painel de Controle - SIGEP" %}
-    </h1>
-
-    <!-- Grid de Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-
-      <!-- Card: Dengue -->
-      <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm">
-        <h2 class="text-sm font-medium text-gray-500 dark:text-gray-400" style="color: #dc2626">
-          {% trans "Notificações de Dengue" %}
-        </h2>
-        <p class="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-2" style="color: #dc2626">
-          {{ total_dengue }}
-        </p>
-      </div>
-
-      <!-- Card: Tuberculose -->
-      <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm">
-        <h2 class="text-sm font-medium text-gray-500 dark:text-gray-400" style="color: #dc2626">
-          {% trans "Notificações de Tuberculose" %}
-        </h2>
-        <p class="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-2" style="color: #dc2626">
-          {{ total_tuberculose }}
-        </p>
-      </div>
-
-      <!-- Card: Sífilis -->
-      <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm">
-        <h2 class="text-sm font-medium text-gray-500 dark:text-gray-400" style="color: #dc2626">
-          {% trans "Notificações de Sífilis" %}
-        </h2>
-        <p class="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-2" style="color: #dc2626">
-          {{ total_sifilis }}
-        </p>
-      </div>
-
-      <!-- Card: Cobertura Vacinal -->
-      <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm">
-        <h2 class="text-sm font-medium text-gray-500 dark:text-gray-400" style="color: #dc2626">
-          {% trans "Cobertura Vacinal Média" %}
-        </h2>
-        <p class="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-2" style="color: #dc2626">
-          {{ cobertura_media|floatformat:1 }}%
-        </p>
-      </div>
+  <!-- Grid de Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Card: Dengue -->
+    <div
+      class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm"
+    >
+      <h2
+        class="text-sm font-medium text-gray-500 dark:text-gray-400"
+        style="color: #dc2626"
+      >
+        {% trans "Notificações de Dengue" %}
+      </h2>
+      <p
+        class="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-2"
+        style="color: #dc2626"
+      >
+        {{ total_dengue }}
+      </p>
     </div>
 
-    <main class="flex flex-col justify-center items-center py-16 mt-8 border-t border-gray-200 dark:border-gray-700">
-      <h1 style="
-        font-size: 3.5rem;
-        font-weight: 800;
-        text-align: center;
-        background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        color: #3b82f6;
-        transition: transform 0.3s ease;
-        cursor: default;
-      " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-        Painel Admin do SIGEP
-      </h1>
+    <!-- Card: Tuberculose -->
+    <div
+      class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm"
+    >
+      <h2
+        class="text-sm font-medium text-gray-500 dark:text-gray-400"
+        style="color: #dc2626"
+      >
+        {% trans "Notificações de Tuberculose" %}
+      </h2>
+      <p
+        class="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-2"
+        style="color: #dc2626"
+      >
+        {{ total_tuberculose }}
+      </p>
+    </div>
 
-      <!-- ✅ Adicionando a logo logo abaixo do H1 -->
-      <img src="{% static 'Logo.png' %}" alt="Logo SIGEP" class="mt-10 w-40 h-40 md:w-80 drop-shadow-2xl hover:scale-105 transition-transform duration-300">
+    <!-- Card: Sífilis -->
+    <div
+      class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm"
+    >
+      <h2
+        class="text-sm font-medium text-gray-500 dark:text-gray-400"
+        style="color: #dc2626"
+      >
+        {% trans "Notificações de Sífilis" %}
+      </h2>
+      <p
+        class="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-2"
+        style="color: #dc2626"
+      >
+        {{ total_sifilis }}
+      </p>
+    </div>
 
-    </main>
-
+    <!-- Card: Cobertura Vacinal -->
+    <div
+      class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm"
+    >
+      <h2
+        class="text-sm font-medium text-gray-500 dark:text-gray-400"
+        style="color: #dc2626"
+      >
+        {% trans "Cobertura Vacinal Média" %}
+      </h2>
+      <p
+        class="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-2"
+        style="color: #dc2626"
+      >
+        {{ cobertura_media|floatformat:1 }}%
+      </p>
+    </div>
   </div>
+
+  <main
+    class="flex flex-col justify-center items-center py-16 border-t border-gray-200 dark:border-gray-700"
+  >
+    <img
+      src="{% static 'PainelDjangoAdminSIGEP.png' %}"
+      alt="Logo SIGEP"
+      class="mt-10 w-190 h-190 md:w-80 drop-shadow-2xl hover:scale-105 transition-transform duration-300"
+    />
+    <p class="mt-4">
+      Qualquer pessoa que invadir o sistema, alterar, ou adicionar dados de
+      forma indevida ou não autorizada será passível de punição.
+    </p>
+  </main>
+</div>
 {% endblock %}
