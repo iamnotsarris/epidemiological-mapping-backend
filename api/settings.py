@@ -15,7 +15,7 @@ def env_bool(key, default=False):
     val = os.getenv(key)
     if val is None:
         return default
-    return val.lower() in ('true', '1', 'yes', 'on')
+    return val.lower() in ("true", "1", "yes", "on")
 
 
 SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-dev-only-mude-isso-em-prod")
@@ -30,7 +30,7 @@ ALLOWED_HOSTS = [
     "api-data-backend.onrender.com",
     "192.168.137.1",
     "https://sigepflo.vercel.app",
-
+    "http://localhost:5173",
 ]
 
 INSTALLED_APPS = [
@@ -40,8 +40,8 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
-    'cloudinary_storage',
-    'cloudinary',
+    "cloudinary_storage",
+    "cloudinary",
     "django.contrib.staticfiles",
     "rest_framework",
     "corsheaders",
@@ -86,19 +86,21 @@ WSGI_APPLICATION = "api.wsgi.application"
 tmpPostgres = urlparse(os.getenv("DATABASE_URL"))
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': tmpPostgres.path.replace('/', ''),
-        'USER': tmpPostgres.username,
-        'PASSWORD': tmpPostgres.password,
-        'HOST': tmpPostgres.hostname,
-        'PORT': 5432,
-        'OPTIONS': dict(parse_qsl(tmpPostgres.query)),
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": tmpPostgres.path.replace("/", ""),
+        "USER": tmpPostgres.username,
+        "PASSWORD": tmpPostgres.password,
+        "HOST": tmpPostgres.hostname,
+        "PORT": 5432,
+        "OPTIONS": dict(parse_qsl(tmpPostgres.query)),
     }
 }
 
 AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
+    },
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
@@ -110,7 +112,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
-STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 STATICFILES_DIRS = [
     BASE_DIR / "static",
@@ -129,10 +131,17 @@ CORS_ALLOW_ALL_ORIGINS = False
 
 CORS_ALLOWED_ORIGINS = [
     "https://sigepflo.vercel.app",
+    "http://localhost:5173",
+]
+
+# Configuração para permitir que o frontend envie requisições POST (CSRF)
+CSRF_TRUSTED_ORIGINS = [
+    "https://sigeppfl.vercel.app",
+    "http://localhost:5173",
 ]
 
 if DEBUG:
-    CORS_ALLOWED_ORIGINS += [
+    CSRF_TRUSTED_ORIGINS += [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
         "http://localhost:3000",
@@ -154,46 +163,43 @@ CORS_ALLOW_HEADERS = [
 ]
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    'DEFAULT_PERMISSION_CLASSES': (
-        'rest_framework.permissions.AllowAny',
-    ),
-    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
-
-    'DEFAULT_THROTTLE_CLASSES': [
-        'rest_framework.throttling.AnonRateThrottle',
-        'rest_framework.throttling.UserRateThrottle',
+    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.AllowAny",),
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
     ],
-    'DEFAULT_THROTTLE_RATES': {
-        'anon': '60/hour',  # Visitantes: 60 req/hora
-        'user': '2000/hour',  # Usuários logados: 2000 req/hora
-        'upload': '10/hour',  # Upload de arquivos: 10/hora
-        'chat': '20/hour',  # Chat do assistente: 20/hora
-        'export': '30/hour',  # Exportações: 30/hora
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "60/hour",  # Visitantes: 60 req/hora
+        "user": "2000/hour",  # Usuários logados: 2000 req/hora
+        "upload": "10/hour",  # Upload de arquivos: 10/hora
+        "chat": "20/hour",  # Chat do assistente: 20/hora
+        "export": "30/hour",  # Exportações: 30/hora
     },
 }
 
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'API SIGEP',
-    'DESCRIPTION': 'Documentação dos endpoints do SIGEP',
-    'VERSION': '1.0.1',
-    'SERVE_INCLUDE_SCHEMA': False,
+    "TITLE": "API SIGEP",
+    "DESCRIPTION": "Documentação dos endpoints do SIGEP",
+    "VERSION": "1.0.1",
+    "SERVE_INCLUDE_SCHEMA": False,
 }
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 }
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_URL = "/media/"
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
 CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
-    'API_KEY': os.getenv('CLOUDINARY_API_KEY'),
-    'API_SECRET': os.getenv('CLOUDINARY_API_SECRET'),
+    "CLOUD_NAME": os.getenv("CLOUDINARY_CLOUD_NAME"),
+    "API_KEY": os.getenv("CLOUDINARY_API_KEY"),
+    "API_SECRET": os.getenv("CLOUDINARY_API_SECRET"),
 }
 
 # 🔥 A forma correta para Django 4.2+ (incluindo o 6.1)
@@ -249,28 +255,67 @@ UNFOLD = {
                 "title": _("Doenças e Agravos"),
                 "separator": True,
                 "items": [
-                    {"title": _("Dengue"), "icon": "coronavirus",
-                     "link": reverse_lazy("admin:api_pacientedengue_changelist")},
-                    {"title": _("Tuberculose"), "icon": "pulmonology",
-                     "link": reverse_lazy("admin:api_pacientetuberculose_changelist")},
-                    {"title": _("Sífilis"), "icon": "health_and_safety",
-                     "link": reverse_lazy("admin:api_pacientesifilis_changelist")},
-                    {"title": _("Doença de Chagas"), "icon": "bug_report",
-                     "link": reverse_lazy("admin:api_pacientechagas_changelist")},
-                    {"title": _("Violência Doméstica"), "icon": "report",
-                     "link": reverse_lazy("admin:api_pacienteviolenciadomestica_changelist")},
-                    {"title": _("Hanseníase"), "icon": "dermatology",
-                     "link": reverse_lazy("admin:api_pacientehans_changelist")},
-                    {"title": _("Hepatites Virais"), "icon": "vaccines",
-                     "link": reverse_lazy("admin:api_pacientehepatite_changelist")},
-                    {"title": _("Animais Peçonhentos"), "icon": "pest_control",
-                     "link": reverse_lazy("admin:api_pacienteanimaispec_changelist")},
-                    {"title": _("Intoxicação Exógena"), "icon": "science",
-                     "link": reverse_lazy("admin:api_pacienteintoxicacao_changelist")},
-                    {"title": _("Leishmaniose"), "icon": "coronavirus",
-                     "link": reverse_lazy("admin:api_pacienteleish_changelist")},
-                    {"title": _("AIDS Adulto"), "icon": "bloodtype",
-                     "link": reverse_lazy("admin:api_pacienteaidsadulto_changelist")},
+                    {
+                        "title": _("Dengue"),
+                        "icon": "coronavirus",
+                        "link": reverse_lazy("admin:api_pacientedengue_changelist"),
+                    },
+                    {
+                        "title": _("Tuberculose"),
+                        "icon": "pulmonology",
+                        "link": reverse_lazy(
+                            "admin:api_pacientetuberculose_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Sífilis"),
+                        "icon": "health_and_safety",
+                        "link": reverse_lazy("admin:api_pacientesifilis_changelist"),
+                    },
+                    {
+                        "title": _("Doença de Chagas"),
+                        "icon": "bug_report",
+                        "link": reverse_lazy("admin:api_pacientechagas_changelist"),
+                    },
+                    {
+                        "title": _("Violência Doméstica"),
+                        "icon": "report",
+                        "link": reverse_lazy(
+                            "admin:api_pacienteviolenciadomestica_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Hanseníase"),
+                        "icon": "dermatology",
+                        "link": reverse_lazy("admin:api_pacientehans_changelist"),
+                    },
+                    {
+                        "title": _("Hepatites Virais"),
+                        "icon": "vaccines",
+                        "link": reverse_lazy("admin:api_pacientehepatite_changelist"),
+                    },
+                    {
+                        "title": _("Animais Peçonhentos"),
+                        "icon": "pest_control",
+                        "link": reverse_lazy("admin:api_pacienteanimaispec_changelist"),
+                    },
+                    {
+                        "title": _("Intoxicação Exógena"),
+                        "icon": "science",
+                        "link": reverse_lazy(
+                            "admin:api_pacienteintoxicacao_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Leishmaniose"),
+                        "icon": "coronavirus",
+                        "link": reverse_lazy("admin:api_pacienteleish_changelist"),
+                    },
+                    {
+                        "title": _("AIDS Adulto"),
+                        "icon": "bloodtype",
+                        "link": reverse_lazy("admin:api_pacienteaidsadulto_changelist"),
+                    },
                 ],
             },
             {
@@ -280,7 +325,9 @@ UNFOLD = {
                     {
                         "title": _("Cobertura Vacinal"),
                         "icon": "syringe",
-                        "link": reverse_lazy("admin:cobertura_vacinal_coberturavacinal_changelist"),
+                        "link": reverse_lazy(
+                            "admin:cobertura_vacinal_coberturavacinal_changelist"
+                        ),
                     },
                 ],
             },
@@ -291,7 +338,9 @@ UNFOLD = {
                     {
                         "title": _("Relatórios Mensais"),
                         "icon": "description",
-                        "link": reverse_lazy("admin:relatorios_relatoriomensal_changelist"),
+                        "link": reverse_lazy(
+                            "admin:relatorios_relatoriomensal_changelist"
+                        ),
                     },
                 ],
             },
@@ -302,7 +351,9 @@ UNFOLD = {
                     {
                         "title": _("Canal de Comunicação"),
                         "icon": "forum",
-                        "link": reverse_lazy("admin:canal_comunicacao_canalcomunicacao_changelist"),
+                        "link": reverse_lazy(
+                            "admin:canal_comunicacao_canalcomunicacao_changelist"
+                        ),
                     },
                 ],
             },
@@ -310,5 +361,5 @@ UNFOLD = {
     },
 }
 
-DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
 WEASYPRINT_DLL_DIRECTORIES = r"C:\Program Files\GTK3-Runtime Win64\bin"
