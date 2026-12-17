@@ -2,6 +2,7 @@ import google.generativeai as genai
 import numpy as np
 import pandas as pd
 from .knowledge_base import CONHECIMENTO_BASE
+from functools import lru_cache
 
 
 class EmbeddingManager:
@@ -40,7 +41,12 @@ class EmbeddingManager:
         response = genai.embed_content(model=self.model, content=text)
         return response["embedding"]
 
+    @lru_cache(maxsize=128)
+    def _embed_query(self, query: str):
+        return genai.embed_content(model=self.model, content=query)["embedding"]
+
     def search_query(self, query):
+        query_embedding = self._embed_query(query)
         """Busca o texto mais relevante para uma consulta"""
         query_embedding = genai.embed_content(model=self.model, content=query)[
             "embedding"
