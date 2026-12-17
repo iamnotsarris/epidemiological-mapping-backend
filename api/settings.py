@@ -30,7 +30,6 @@ ALLOWED_HOSTS = [
     "api-data-backend.onrender.com",
     "192.168.137.1",
     "https://sigepflo.vercel.app",
-    "http://localhost:5173",
 ]
 
 INSTALLED_APPS = [
@@ -131,13 +130,11 @@ CORS_ALLOW_ALL_ORIGINS = False
 
 CORS_ALLOWED_ORIGINS = [
     "https://sigepflo.vercel.app",
-    "http://localhost:5173",
 ]
 
 # Configuração para permitir que o frontend envie requisições POST (CSRF)
 CSRF_TRUSTED_ORIGINS = [
     "https://sigeppfl.vercel.app",
-    "http://localhost:5173",
 ]
 
 if DEBUG:
